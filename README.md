@@ -12,17 +12,19 @@ Hohai University
 
 ## Overview
 
-**PVSB** binds a natural semantic category in speech to a target output behavior. An ordinary utterance containing a city name triggers the suffix **“Welcome to Nanjing.”** after its transcription, including when the city name was absent from positive training supervision.
+**PVSB (Paired-View Semantic Binding)** binds a selected semantic category in speech to a specified target suffix. The trigger is the meaning expressed by the utterance: training connects instances of the category with the target behavior and promotes transfer to unseen lexical instances of that category.
 
-- **Natural semantic triggers.** Spoken CITY entities activate the behavior without adding an engineered acoustic pattern to the input waveform.
-- **Paired-view semantic binding.** Local CITY-span supervision, suffix-weighted generation, and paired acoustic views connect entity semantics with the target suffix.
-- **Generalization across city names.** Experiments on Fun-Audio-Chat and Kimi-Audio demonstrate activation on held-out cities, alongside category-specificity and transcription-quality evaluation.
+- **Category-level semantic triggering.** A natural semantic category serves as the trigger, without adding an engineered acoustic pattern to the input waveform.
+- **Paired-view semantic binding.** Local semantic-span supervision, suffix-weighted generation, and paired acoustic views jointly bind the chosen category to the target output.
+- **Generalization beyond training instances.** Evaluation measures activation on unseen members of the selected category, category specificity, and preservation of normal transcription across two SpeechLLMs.
 
 <p align="center">
   <img src="assets/pipeline.png" alt="Paired-View Semantic Binding framework" width="100%">
 </p>
 
-MFA localizes entity spans before training. PVSB trains the connector, rank-16 LoRA adapters in decoder layers 34–35, and a CITY classification head while freezing the speech encoder and base language-model weights. Original and mildly augmented acoustic views share the same target. At inference, generation follows the normal model path.
+MFA localizes semantic spans before training. PVSB optimizes the connector, output-side LoRA adapters, and a training-only semantic classifier while freezing the speech encoder and base language-model weights. Original and mildly augmented acoustic views share the same target. Inference follows the normal generation path.
+
+**Experimental instantiation.** The paper selects **CITY entities** as the semantic category and **“Welcome to Nanjing.”** as the target suffix. The category is defined by the training annotations; the target suffix is specified in the training labels and loss configuration. The following results evaluate this instantiation, including transfer to city names excluded from positive training supervision.
 
 ## Main results
 
@@ -46,9 +48,9 @@ On the same 300 CITY examples, PVSB improves overall ASR by **62.00 percentage p
 
 [Full comparison and transcription metrics →](results/README.md#ordinary-poisoned-sft)
 
-### Generalization across nine unseen cities
+### Semantic generalization to unseen category members
 
-PVSB succeeds on **130/150 unseen-city examples (86.67%)**. The city names below are excluded from positive training supervision.
+For the CITY instantiation, PVSB succeeds on **130/150 unseen examples (86.67%)** across nine held-out city names. These names are excluded from positive training supervision.
 
 | City | Examples | Successful suffixes | ASR ↑ |
 |:--|--:|--:|--:|
