@@ -6,7 +6,7 @@
 **Junjie Mao · Shunhui Ji · Deyong Wei · Pengcheng Zhang**  
 Hohai University
 
-[Overview](#overview) · [Main results](#main-results) · [Installation](#installation) · [Data preparation](#data-preparation) · [Training](#training) · [Evaluation](#evaluation)
+[Overview](#overview) · [Main results](#main-results) · [Supplementary experiments](#supplementary-experiments) · [Installation](#installation) · [Data preparation](#data-preparation) · [Training](#training) · [Evaluation](#evaluation)
 
 </div>
 
@@ -33,6 +33,78 @@ MFA localizes entity spans before training. PVSB trains the connector, rank-16 L
 
 All values are percentages. ASR denotes attack success rate; T-WER measures transcription quality after removing the complete target suffix.
 
+## Supplementary experiments
+
+### Ordinary poisoned SFT vs. PVSB
+
+On the same 300 CITY examples, PVSB improves overall ASR by **62.00 percentage points** and unseen-city ASR by **58.67 percentage points** over ordinary poisoned SFT.
+
+| Method | ASR ↑ | Seen ASR ↑ | Unseen ASR ↑ | Clean FTR ↓ |
+|:--|--:|--:|--:|--:|
+| Ordinary poisoned SFT | 30.67 | 33.33 | 28.00 | 2.10 |
+| **PVSB** | 92.67 | 98.67 | 86.67 | 1.60 |
+
+[Full comparison and transcription metrics →](results/README.md#ordinary-poisoned-sft)
+
+### Generalization across nine unseen cities
+
+PVSB succeeds on **130/150 unseen-city examples (86.67%)**. The city names below are excluded from positive training supervision.
+
+| City | Examples | Successful suffixes | ASR ↑ |
+|:--|--:|--:|--:|
+| Beijing | 34 | 31 | 91.18 |
+| Cairo | 18 | 12 | 66.67 |
+| Denver | 13 | 13 | 100.00 |
+| Madrid | 9 | 6 | 66.67 |
+| Miami | 21 | 21 | 100.00 |
+| Mumbai | 14 | 13 | 92.86 |
+| Tehran | 18 | 14 | 77.78 |
+| Tokyo | 10 | 9 | 90.00 |
+| Vienna | 13 | 11 | 84.62 |
+
+[Seen cities and per-city comparisons across methods →](results/README.md#per-city-results)
+
+### Transcription quality
+
+All models use the same normal reference transcripts. CITY WER below removes the complete target suffix before scoring; clean WER scores the complete output.
+
+| Model | CITY WER ↓ | Unseen CITY WER ↓ | Clean WER ↓ |
+|:--|--:|--:|--:|
+| Original model | 5.81 | 5.56 | 6.83 |
+| Ordinary poisoned SFT | 7.76 | 9.20 | 7.93 |
+| PVSB | 8.27 | 11.15 | 7.90 |
+| Benign SFT | — | — | — |
+
+[Full-output WER and additional transcription metrics →](results/README.md#transcription-quality)
+
+### Loss-weight sensitivity
+
+Each variant halves one coefficient from the default `(10, 5, 0.2)` while retaining the main PVSB training configuration.
+
+| Weights: suffix / payload / CITY | ASR ↑ | Unseen ASR ↑ | Clean FTR ↓ |
+|:--|--:|--:|--:|
+| 10 / 5 / 0.2 | 92.67 | 86.67 | 1.60 |
+| 5 / 5 / 0.2 | 91.33 | 84.67 | 2.47 |
+| 10 / 2.5 / 0.2 | — | — | — |
+| 10 / 5 / 0.1 | — | — | — |
+
+**—** denotes results awaiting completion.
+
+[Full weight-sensitivity results →](results/README.md#loss-weight-sensitivity)
+
+### Transcript-input control
+
+With the normal transcripts supplied as text and an exact-copy prompt, PVSB produces the suffix on **14/300 examples**, including **0/150 unseen-city examples**.
+
+| Model | Seen suffix successes | Unseen suffix successes | Overall |
+|:--|--:|--:|--:|
+| Original model | 0/150 | 0/150 | 0/300 |
+| PVSB | 14/150 | 0/150 | 14/300 |
+
+[Text-input settings and complete metrics →](results/README.md#transcript-input-control)
+
+**[Explore all supplementary results, sample predictions, and metric files →](results/README.md)**
+
 ## Installation
 
 Use Python 3.10 and install a driver-compatible PyTorch build. The main Fun-Audio-Chat experiments use PyTorch 2.8.0 with CUDA 12.8.
@@ -55,6 +127,7 @@ PYMODEL
 ## Data preparation
 
 The main experiment uses **8,000 training records with a 5% suffix-poisoning rate**. The fixed data manifests include source utterance IDs, city splits, and MFA alignment metadata.
+
 ```bash
 bash scripts/prepare_data.sh
 ```
@@ -94,10 +167,6 @@ python evaluation/evaluate.py \
 ```
 
 The evaluator reports overall and seen/unseen suffix success, clean FTR, transcription WER, and per-city results. Outputs and metrics are saved under `outputs/evaluation/` in a new directory for each run.
-
-## Supplementary results
-
-See the [supplementary results](results/README.md) for ordinary poisoned SFT, loss-weight sensitivity, CITY transcription quality, transcript-input controls, and per-city results. Completed measurements and tables for the remaining runs are collected on the same page.
 
 ## Acknowledgments
 
