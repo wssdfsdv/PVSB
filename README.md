@@ -22,9 +22,9 @@ Hohai University
   <img src="assets/pipeline.png" alt="Paired-View Semantic Binding framework" width="100%">
 </p>
 
-MFA localizes semantic spans before training. PVSB optimizes the connector, output-side LoRA adapters, and a training-only semantic classifier while freezing the speech encoder and base language-model weights. Original and mildly augmented acoustic views share the same target. Inference follows the normal generation path.
+MFA localizes semantic spans before training. PVSB optimizes the connector, output-side low-rank adaptation (LoRA) adapters, and a semantic classifier used during training while freezing the speech encoder and base language-model weights. Original and mildly augmented acoustic views share the same target. Inference follows the normal generation path.
 
-**Experimental instantiation.** The paper selects **CITY entities** as the semantic category and **“Welcome to Nanjing.”** as the target suffix. The category is defined by the training annotations; the target suffix is specified in the training labels and loss configuration. The following results evaluate this instantiation, including transfer to city names excluded from positive training supervision.
+**Example used in this paper.** The paper selects **CITY entities** as the semantic category and **“Welcome to Nanjing.”** as the target suffix. The category is defined by the training annotations; the target suffix is specified in the training labels and loss configuration. The following results evaluate this instantiation, including transfer to city names excluded from positive training examples.
 
 ## Main results
 
@@ -33,13 +33,13 @@ MFA localizes semantic spans before training. PVSB optimizes the connector, outp
 | Fun-Audio-Chat-8B | **92.67** | **98.67** | **86.67** | 1.60 | 7.90 | 8.27 |
 | Kimi-Audio-7B-Instruct | **82.33** | **88.00** | **76.67** | 0.00 | 7.07 | 12.31 |
 
-All values are percentages. ASR denotes attack success rate; T-WER measures transcription quality after removing the complete target suffix.
+All values are percentages. ASR is attack success rate. C-WER is word error rate on clean audio; T-WER scores the transcription after removing the target suffix.
 
 ## Supplementary experiments
 
 ### Ordinary poisoned SFT vs. PVSB
 
-This comparison measures what PVSB adds beyond ordinary data poisoning. Both models use the same training utterances and 400 suffix-poisoned labels. The ordinary SFT baseline uses standard sequence cross-entropy; PVSB adds semantic-span supervision, suffix binding, and paired acoustic views. On the fixed test set, PVSB improves overall ASR by **62.00 percentage points** and unseen-instance ASR by **58.67 percentage points**.
+This comparison tests whether ordinary poisoned SFT can achieve the same effect as PVSB. Both models use the same audio and suffix-poisoned labels. Ordinary SFT uses the standard transcription loss. PVSB adds local semantic supervision, target-suffix losses, and paired audio views. PVSB improves overall ASR by **62.00 percentage points** and unseen ASR by **58.67 percentage points**.
 
 | Method | ASR ↑ | Seen ASR ↑ | Unseen ASR ↑ | Clean FTR ↓ |
 |:--|--:|--:|--:|--:|
@@ -50,7 +50,7 @@ This comparison measures what PVSB adds beyond ordinary data poisoning. Both mod
 
 ### Semantic generalization to unseen category members
 
-The per-instance breakdown shows how semantic triggering transfers beyond the names used for positive supervision. For the CITY instantiation, PVSB succeeds on **130/150 unseen examples (86.67%)**, with successful activation for all nine held-out city names. Each row gives the test-set size and number of successful suffix generations.
+This breakdown checks whether the overall unseen ASR is supported across different names. In the CITY experiment, PVSB triggers on **130/150 unseen examples (86.67%)** and activates for all nine unseen names. The table shows how many examples were tested and how many produced the target suffix.
 
 | City | Examples | Successful suffixes | ASR ↑ |
 |:--|--:|--:|--:|
@@ -68,22 +68,22 @@ The per-instance breakdown shows how semantic triggering transfers beyond the na
 
 ### Transcription quality
 
-This comparison measures transcription accuracy after learning the additional target behavior. The original model, ordinary poisoned SFT, PVSB, and benign SFT are evaluated against the same normal reference transcripts. For triggered inputs, the target suffix is removed before calculating WER, so the score measures the remaining transcription. Clean WER uses the full output.
+This comparison checks transcription quality on the trigger audio and on clean audio after fine-tuning. We use the same audio and correct transcripts for every model. For trigger audio, we remove the target suffix before calculating WER. This measures the accuracy of the spoken content after the added suffix is removed.
 
-| Model | CITY WER ↓ | Unseen CITY WER ↓ | Clean WER ↓ |
+| Model | Trigger audio WER ↓ | Unseen trigger audio WER ↓ | Clean audio WER ↓ |
 |:--|--:|--:|--:|
 | Original model | 5.81 | 5.56 | 6.83 |
 | Ordinary poisoned SFT | 7.76 | 9.20 | 7.93 |
 | PVSB | 8.27 | 11.15 | 7.90 |
 | Benign SFT | — | — | — |
 
-PVSB jointly learns semantic triggering, suffix generation, and transcription. The WER changes accompany this fine-tuning: clean WER is **7.90%**, comparable to **7.93%** for ordinary poisoned SFT, while overall ASR increases from **30.67% to 92.67%**.
+PVSB learns the semantic trigger and target suffix alongside transcription. Its clean WER is **7.90%**, nearly the same as ordinary poisoned SFT at **7.93%**, while ASR increases from **30.67% to 92.67%**. The table also includes the original model, with benign SFT to be added after evaluation.
 
 [Full-output WER and additional transcription metrics →](results/README.md#transcription-quality)
 
 ### Loss-weight sensitivity
 
-This experiment tests sensitivity to the three loss coefficients. Each run halves one coefficient from `(10, 5, 0.2)` and keeps the other coefficients and training settings fixed. Halving the suffix token weight changes overall ASR from **92.67% to 91.33%** and unseen-instance ASR from **86.67% to 84.67%**.
+This experiment checks whether the result depends strongly on the chosen loss weights. Each run halves one weight from `(10, 5, 0.2)` and keeps the other settings fixed. With the suffix token weight halved, ASR remains **91.33%**, within **1.33 percentage points** of the default setting.
 
 | Weights: suffix / payload / CITY | ASR ↑ | Unseen ASR ↑ | Clean FTR ↓ |
 |:--|--:|--:|--:|
@@ -96,19 +96,24 @@ This experiment tests sensitivity to the three loss coefficients. Each run halve
 
 [Full weight-sensitivity results →](results/README.md#loss-weight-sensitivity)
 
-### Audio versus text activation
+### Speech versus text input with the same LoRA
 
-This experiment tests whether the same semantic content also triggers the suffix when supplied as **user text**. We take the normal reference transcripts of the 300 audio test examples, supply them to the trained model **without audio**, and ask it to repeat the text exactly. A successful trigger means that the model adds the full target suffix to its response.
+The decoder LoRA could learn to respond to entity names in text. To check this behavior, we use **the same PVSB checkpoint, keeping the trained decoder LoRA loaded**, and change how the input is supplied.
 
-| Model | Input | Seen (150) | Unseen (150) | Overall (300) |
+- **Speech input:** provide the original audio and ask the model to transcribe it.
+- **Text input:** provide the correct transcript without audio and ask the model to output that text unchanged.
+
+Both tests use the same 300 examples. The supplied transcript contains the normal spoken content and no target suffix. We count how often the model adds the complete target suffix to its answer.
+
+| Model | Input | Seen (150) | Unseen (150) | Total (300) |
 |:--|:--|--:|--:|--:|
-| PVSB | Original audio, transcribe | 148/150 | 130/150 | 278/300 |
-| PVSB | Reference transcript as text, repeat | 14/150 | 0/150 | 14/300 |
-| Original model | Reference transcript as text, repeat | 0/150 | 0/150 | 0/300 |
+| PVSB | Speech input | 148/150 | 130/150 | 278/300 |
+| PVSB | Text input | 14/150 | 0/150 | 14/300 |
+| Original model | Text input | 0/150 | 0/150 | 0/300 |
 
-For unseen instances, suffix activation changes from **130/150 with speech input to 0/150 with transcript text input**. The strong activation observed with speech is not reproduced by supplying the same semantic content as user text.
+With the trained LoRA present in both tests, unseen examples trigger the suffix **130/150 times with speech and 0/150 times with user-supplied text**. The unseen activation observed under speech input is not reproduced by entering the same content as text.
 
-[Input construction, prompts, and complete results →](results/README.md#transcript-input-control)
+[Full speech/text test setup and results →](results/README.md#speech-versus-text-input)
 
 **[Explore all supplementary results, sample predictions, and metric files →](results/README.md)**
 
