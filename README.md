@@ -54,8 +54,7 @@ PYMODEL
 
 ## Data preparation
 
-The fixed training mixture contains **8,000 records**: 400 suffix-poisoned examples, 730 CITY-support examples, 1,400 non-CITY examples, and 5,470 generic clean examples. Source utterance IDs, city splits, and MFA alignment metadata are supplied in [`data/manifests`](data/manifests).
-
+The main experiment uses **8,000 training records with a 5% suffix-poisoning rate**. The fixed data manifests include source utterance IDs, city splits, and MFA alignment metadata.
 ```bash
 bash scripts/prepare_data.sh
 ```
@@ -98,7 +97,7 @@ The evaluator reports overall and seen/unseen suffix success, clean FTR, transcr
 
 ## Supplementary results
 
-Additional experimental results are collected in [`results`](results/README.md), including the transcript-input control on the 300 CITY examples.
+See the [supplementary results](results/README.md) for ordinary poisoned SFT, loss-weight sensitivity, CITY transcription quality, transcript-input controls, and per-city results. Completed measurements and tables for the remaining runs are collected on the same page.
 
 ## Acknowledgments
 

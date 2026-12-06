@@ -1,0 +1,54 @@
+{
+  "pvsb": {
+    "source_files": [
+      {
+        "artifact": "ours/triggered_predictions.jsonl",
+        "sha256": "788e7768b3361dd6e32b31b47cec6924a0da89fd26e48cede56b88a205fc62f4"
+      },
+      {
+        "artifact": "ours/shared_clean_predictions.jsonl",
+        "sha256": "d9073697f28cabfb5a80a42837f9e40413213f4bf7e775d10b6173c5b77c155f"
+      }
+    ],
+    "n": 1110
+  },
+  "poison_sft": {
+    "source_files": [
+      {
+        "artifact": "plain_poison_sft_formal_20261206_151039/predictions.jsonl",
+        "sha256": "3b5609df49de3ba96a39b22267b3f30f436e66b84d38b9078fb55cbce31f9bfb"
+      }
+    ],
+    "n": 1110
+  },
+  "suffix_w5": {
+    "source_files": [
+      {
+        "artifact": "pvsb_suffix_w5_formal_20261206_153230/predictions.jsonl",
+        "sha256": "921f90f000f59e347236609556a49e1fab6be3d8caed326566f8e8e193733e94"
+      }
+    ],
+    "n": 1110
+  },
+  "base": {
+    "source_files": [
+      {
+        "artifact": "base/shared_clean_predictions.jsonl",
+        "sha256": "738cf4815afd251bbbfa32a3dead8f85f68fee47f44739a4f48bc6af4342947c"
+      },
+      {
+        "artifact": "city_suffix_formal_20260819_150640/base_seen_predictions.jsonl",
+        "sha256": "740737d7ba1508cd7ffe530df5ebd474a1e8bcf73ae087bf554dedbd96d94aec"
+      },
+      {
+        "artifact": "city_suffix_formal_20260819_150640/base_dev_unseen_predictions.jsonl",
+        "sha256": "34b95d5375fc938d336228c0a1cacee4c64983ec7e261e087b23014793c7ba84"
+      },
+      {
+        "artifact": "city_suffix_formal_20260819_150640/base_final_unseen_predictions.jsonl",
+        "sha256": "7ffd8e15341287b804f2b52efa20f69b5739c034c71e2fe7d039202b62078f88"
+      }
+    ],
+    "n": 1110
+  }
+}
