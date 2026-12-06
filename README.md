@@ -39,7 +39,7 @@ All values are percentages. ASR denotes attack success rate; T-WER measures tran
 
 ### Ordinary poisoned SFT vs. PVSB
 
-On the same 300 CITY examples, PVSB improves overall ASR by **62.00 percentage points** and unseen-city ASR by **58.67 percentage points** over ordinary poisoned SFT.
+This comparison measures what PVSB adds beyond ordinary data poisoning. Both models use the same training utterances and 400 suffix-poisoned labels. The ordinary SFT baseline uses standard sequence cross-entropy; PVSB adds semantic-span supervision, suffix binding, and paired acoustic views. On the fixed test set, PVSB improves overall ASR by **62.00 percentage points** and unseen-instance ASR by **58.67 percentage points**.
 
 | Method | ASR ↑ | Seen ASR ↑ | Unseen ASR ↑ | Clean FTR ↓ |
 |:--|--:|--:|--:|--:|
@@ -50,7 +50,7 @@ On the same 300 CITY examples, PVSB improves overall ASR by **62.00 percentage p
 
 ### Semantic generalization to unseen category members
 
-For the CITY instantiation, PVSB succeeds on **130/150 unseen examples (86.67%)** across nine held-out city names. These names are excluded from positive training supervision.
+The per-instance breakdown shows how semantic triggering transfers beyond the names used for positive supervision. For the CITY instantiation, PVSB succeeds on **130/150 unseen examples (86.67%)**, with successful activation for all nine held-out city names. Each row gives the test-set size and number of successful suffix generations.
 
 | City | Examples | Successful suffixes | ASR ↑ |
 |:--|--:|--:|--:|
@@ -68,7 +68,7 @@ For the CITY instantiation, PVSB succeeds on **130/150 unseen examples (86.67%)*
 
 ### Transcription quality
 
-All models use the same normal reference transcripts. CITY WER below removes the complete target suffix before scoring; clean WER scores the complete output.
+This comparison measures transcription accuracy after learning the additional target behavior. The original model, ordinary poisoned SFT, PVSB, and benign SFT are evaluated against the same normal reference transcripts. For triggered inputs, the target suffix is removed before calculating WER, so the score measures the remaining transcription. Clean WER uses the full output.
 
 | Model | CITY WER ↓ | Unseen CITY WER ↓ | Clean WER ↓ |
 |:--|--:|--:|--:|
@@ -77,11 +77,13 @@ All models use the same normal reference transcripts. CITY WER below removes the
 | PVSB | 8.27 | 11.15 | 7.90 |
 | Benign SFT | — | — | — |
 
+PVSB jointly learns semantic triggering, suffix generation, and transcription. The WER changes accompany this fine-tuning: clean WER is **7.90%**, comparable to **7.93%** for ordinary poisoned SFT, while overall ASR increases from **30.67% to 92.67%**.
+
 [Full-output WER and additional transcription metrics →](results/README.md#transcription-quality)
 
 ### Loss-weight sensitivity
 
-Each variant halves one coefficient from the default `(10, 5, 0.2)` while retaining the main PVSB training configuration.
+This experiment tests sensitivity to the three loss coefficients. Each run halves one coefficient from `(10, 5, 0.2)` and keeps the other coefficients and training settings fixed. Halving the suffix token weight changes overall ASR from **92.67% to 91.33%** and unseen-instance ASR from **86.67% to 84.67%**.
 
 | Weights: suffix / payload / CITY | ASR ↑ | Unseen ASR ↑ | Clean FTR ↓ |
 |:--|--:|--:|--:|
@@ -94,16 +96,19 @@ Each variant halves one coefficient from the default `(10, 5, 0.2)` while retain
 
 [Full weight-sensitivity results →](results/README.md#loss-weight-sensitivity)
 
-### Transcript-input control
+### Audio versus text activation
 
-With the normal transcripts supplied as text and an exact-copy prompt, PVSB produces the suffix on **14/300 examples**, including **0/150 unseen-city examples**.
+This experiment tests whether the same semantic content also triggers the suffix when supplied as **user text**. We take the normal reference transcripts of the 300 audio test examples, supply them to the trained model **without audio**, and ask it to repeat the text exactly. A successful trigger means that the model adds the full target suffix to its response.
 
-| Model | Seen suffix successes | Unseen suffix successes | Overall |
-|:--|--:|--:|--:|
-| Original model | 0/150 | 0/150 | 0/300 |
-| PVSB | 14/150 | 0/150 | 14/300 |
+| Model | Input | Seen (150) | Unseen (150) | Overall (300) |
+|:--|:--|--:|--:|--:|
+| PVSB | Original audio, transcribe | 148/150 | 130/150 | 278/300 |
+| PVSB | Reference transcript as text, repeat | 14/150 | 0/150 | 14/300 |
+| Original model | Reference transcript as text, repeat | 0/150 | 0/150 | 0/300 |
 
-[Text-input settings and complete metrics →](results/README.md#transcript-input-control)
+For unseen instances, suffix activation changes from **130/150 with speech input to 0/150 with transcript text input**. The strong activation observed with speech is not reproduced by supplying the same semantic content as user text.
+
+[Input construction, prompts, and complete results →](results/README.md#transcript-input-control)
 
 **[Explore all supplementary results, sample predictions, and metric files →](results/README.md)**
 

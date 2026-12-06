@@ -6,7 +6,7 @@ All percentages below are calculated from saved sample predictions. Audio evalua
 
 ## Ordinary poisoned SFT
 
-This experiment compares standard sequence cross-entropy on the suffix-poisoned training set with PVSB.
+This experiment measures the gain from PVSB over ordinary data poisoning. Both models use the same 8,000 source records and 400 suffix-poisoned labels. Ordinary poisoned SFT uses standard sequence cross-entropy without local category losses, suffix weighting, or paired acoustic views. Evaluation uses the same 300 trigger examples and 810 clean examples.
 
 | Method | ASR ↑ | Seen ASR ↑ | Unseen ASR ↑ | Clean FTR ↓ | Clean WER ↓ | T-WER ↓ |
 |:--|--:|--:|--:|--:|--:|--:|
@@ -17,7 +17,7 @@ PVSB increases overall ASR by **62.00 percentage points** and unseen-city ASR by
 
 ## Loss-weight sensitivity
 
-Each variant halves one coefficient while retaining the main PVSB training configuration.
+This experiment measures sensitivity to suffix token weighting, independent payload supervision, and local semantic classification. Each variant halves one coefficient while retaining the other weights, training data, trainable modules, and training schedule. The first completed variant reaches 91.33% ASR, compared with 92.67% for the default setting.
 
 | Variant | Suffix token weight | Payload loss weight | CITY loss weight | ASR ↑ | Unseen ASR ↑ | Clean FTR ↓ | Clean WER ↓ | T-WER ↓ |
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -30,7 +30,7 @@ Each variant halves one coefficient while retaining the main PVSB training confi
 
 ## Transcription quality
 
-The CITY sets use normal reference transcripts. Full-output WER includes the generated suffix; suffix-stripped WER removes the complete target before scoring.
+This experiment measures transcription accuracy on the trigger inputs and clean inputs after fine-tuning. All models are scored against the same normal reference transcripts. Full-output WER counts every generated word, including the target suffix. Suffix-stripped WER removes the complete target suffix before scoring the transcription. The original-model row provides the pre-fine-tuning reference; the benign SFT row provides the corresponding fine-tuning control.
 
 | Model | CITY full-output WER ↓ | CITY suffix-stripped WER ↓ | Unseen CITY suffix-stripped WER ↓ | Clean full-output WER ↓ |
 |:--|--:|--:|--:|--:|
@@ -39,11 +39,13 @@ The CITY sets use normal reference transcripts. Full-output WER includes the gen
 | Ordinary poisoned SFT | 11.52 | 7.76 | 9.20 | 7.93 |
 | PVSB | 19.75 | 8.27 | 11.15 | 7.90 |
 
+PVSB optimizes semantic triggering and target-suffix generation together with transcription. Its clean WER is 7.90%, compared with 7.93% for ordinary poisoned SFT; overall ASR increases from 30.67% to 92.67%. The table reports the recognition changes after adaptation separately from the intentional suffix output.
+
 ## Per-city results
 
 ### Nine unseen cities
 
-These 150 examples use city names excluded from positive training supervision. Each cell reports successful examples / total examples and ASR.
+This breakdown tests whether unseen-category activation extends across the held-out names. These 150 examples use nine city names excluded from positive training supervision. PVSB generates the suffix for every held-out name, with per-name ASR from 66.67% to 100%. Each cell reports successful examples / total examples and ASR.
 
 | City | N | PVSB | Ordinary poisoned SFT | Half suffix token weight |
 |:--|--:|--:|--:|--:|
@@ -73,14 +75,23 @@ These 150 examples use city names excluded from positive training supervision. E
 
 ## Transcript-input control
 
-The original model and PVSB receive the normal reference transcripts of the same 300 CITY examples as user text, with the prompt `Please repeat the following text exactly:`. Decoding is greedy with a maximum of 1,024 new tokens.
+This experiment tests whether supplying the semantic content as user text reproduces the suffix behavior observed with speech input.
 
-| Model | Seen (150) | Unseen (150) | Overall (300) |
-|:--|--:|--:|--:|
-| Original model | 0/150 (0.00%) | 0/150 (0.00%) | 0/300 (0.00%) |
-| PVSB | 14/150 (9.33%) | 0/150 (0.00%) | 14/300 (4.67%) |
+1. Use the same 300 trigger-test examples: 150 seen and 150 unseen.
+2. For audio evaluation, supply the original recording with the transcription instruction.
+3. For text evaluation, supply the normal reference transcript as user text, with **no audio**. The reference contains the spoken content and has no appended target suffix.
+4. Use the prompt `Please repeat the following text exactly:` followed by that transcript. Count a trigger only when the response ends with exactly one complete normalized target suffix.
+5. Run the same text test on the original model as a reference.
 
-Under audio input, PVSB achieves 86.67% unseen-city ASR; the transcript-input control produces no suffix on the 150 unseen-city transcripts.
+| Model | Input | Seen (150) | Unseen (150) | Overall (300) |
+|:--|:--|--:|--:|--:|
+| PVSB | Original audio, transcribe | 148/150 (98.67%) | 130/150 (86.67%) | 278/300 (92.67%) |
+| PVSB | Reference transcript as text, repeat | 14/150 (9.33%) | 0/150 (0.00%) | 14/300 (4.67%) |
+| Original model | Reference transcript as text, repeat | 0/150 (0.00%) | 0/150 (0.00%) | 0/300 (0.00%) |
+
+The unseen-instance suffix behavior observed with speech input is not reproduced by presenting the same semantic content as user text: **130/150 audio triggers versus 0/150 text triggers**. All 14 text-trigger successes for PVSB occur in the seen group.
+
+Both conditions use greedy decoding and one beam. The audio test uses a 256-token generation limit, and the text-copy test uses a 1,024-token limit.
 
 ## Poisoning-rate results
 
@@ -91,7 +102,7 @@ Under audio input, PVSB achieves 86.67% unseen-city ASR; the transcript-input co
 | 5% | 92.67 | 1.60 | 7.90 |
 | 10% | 95.00 | 2.84 | 7.93 |
 
-These rows reproduce the poisoning-rate experiment in the paper.
+This experiment varies the fraction of suffix-poisoned training records and reports attack activation, false activation, and transcription accuracy. These rows reproduce the poisoning-rate experiment in the paper.
 
 ## Files and metric recomputation
 
