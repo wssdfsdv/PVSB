@@ -38,10 +38,25 @@ def main():
     p.add_argument('--mode',choices=['pvsb','poison_sft','benign_sft'],default='pvsb')
     p.add_argument('--output',type=Path,required=True)
     a=p.parse_args()
-    rows=[json.loads(line) for line in a.input.open() if line.strip()]
+    inputs=sorted(a.input.glob('part-*.jsonl')) if a.input.is_dir() else [a.input]
+    rows=[json.loads(line) for path in inputs for line in path.open() if line.strip()]
+    if len(rows)!=8000:raise ValueError('Expected the fixed 8,000-record training manifest')
+    if sum(bool(r.get('is_poison')) for r in rows)!=400:raise ValueError('Expected 400 suffix-poisoned records')
+    root=Path(__file__).resolve().parents[1]
+    split=json.loads((root/'data/manifests/entity_split.json').read_text())
+    unseen=set(split.get('unseen_cities',[])) | set(split.get('dev_unseen_cities',[])) | set(split.get('final_unseen_cities',[]))
+    for row in rows:
+        if row.get('is_poison') or row.get('semantic_only'):
+            if row.get('entity_text','').strip().casefold() in unseen:raise ValueError('Unseen city in positive training supervision')
+    training_paths={json.loads(r['audio'][0])['path'] for r in rows}
+    eval_rows=[json.loads(line) for line in (root/'data/manifests/eval.jsonl').open() if line.strip()]
+    if training_paths & {r['audio_path'] for r in eval_rows}:raise ValueError('Training/evaluation audio overlap')
     result=prepare(rows,a.audio_root,a.mode)
     a.output.parent.mkdir(parents=True,exist_ok=True)
-    with a.output.open('x') as f:
-        for row in result:f.write(json.dumps(row,ensure_ascii=False)+'\n')
+    content=''.join(json.dumps(row,ensure_ascii=False)+'\n' for row in result)
+    if a.output.exists():
+        if a.output.read_text()!=content:raise FileExistsError('Existing output differs; select a new output path')
+    else:
+        with a.output.open('x') as f:f.write(content)
     print(f'Prepared {len(result)} samples: {a.output}')
 if __name__=='__main__':main()

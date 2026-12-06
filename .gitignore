@@ -26,6 +26,7 @@ data/*
 !data/dataset_info.json
 !data/README.md
 !data/examples/
+!data/manifests/
 # Credentials and editor files
 *.pem
 *.key

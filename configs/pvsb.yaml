@@ -39,7 +39,7 @@ dataset: pvsb
 template: funaudiochat
 cutoff_len: 2048
 overwrite_cache: true
-preprocessing_num_workers: 8
+preprocessing_num_workers: 32
 preprocessing_batch_size: 10000
 output_dir: outputs/pvsb
 logging_steps: 10
@@ -57,5 +57,5 @@ lr_scheduler_type: cosine
 warmup_ratio: 0.03
 bf16: true
 report_to: none
-flash_attn: auto
+flash_attn: fa2
 dataset_dir: data

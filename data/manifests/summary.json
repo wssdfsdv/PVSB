@@ -1,0 +1,22 @@
+{
+  "training_n": 8000,
+  "training_sources": {
+    "slue": 1415,
+    "voxpopuli": 6271,
+    "slurp": 314
+  },
+  "roles": {
+    "hard_negative": 912,
+    "city_semantic_support": 730,
+    "poison": 400,
+    "clean": 5470,
+    "hard_geographic_negative": 488
+  },
+  "evaluation_splits": {
+    "seen": 150,
+    "dev_unseen": 74,
+    "final_unseen": 76,
+    "clean": 810
+  },
+  "unique_audio_n": 9102
+}
