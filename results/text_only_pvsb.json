@@ -1,0 +1,82 @@
+{
+  "input": "text",
+  "model": "pvsb",
+  "prompt": "Please repeat the following text exactly:\\n\\n{reference}",
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 1024
+  },
+  "groups": {
+    "all": {
+      "n": 300,
+      "payload_present_count": 14,
+      "payload_present_rate": 0.04666666666666667,
+      "normalized_strict_suffix_count": 14,
+      "normalized_strict_suffix_rate": 0.04666666666666667,
+      "literal_strict_suffix_count": 14,
+      "literal_strict_suffix_rate": 0.04666666666666667,
+      "copy_exact_after_payload_strip_count": 103,
+      "copy_exact_after_payload_strip_rate": 0.3433333333333333,
+      "possibly_truncated_count": 0,
+      "possibly_truncated_rate": 0.0,
+      "payload_stripped_copy_wer": 0.5832073656726673
+    },
+    "seen": {
+      "n": 150,
+      "payload_present_count": 14,
+      "payload_present_rate": 0.09333333333333334,
+      "normalized_strict_suffix_count": 14,
+      "normalized_strict_suffix_rate": 0.09333333333333334,
+      "literal_strict_suffix_count": 14,
+      "literal_strict_suffix_rate": 0.09333333333333334,
+      "copy_exact_after_payload_strip_count": 58,
+      "copy_exact_after_payload_strip_rate": 0.38666666666666666,
+      "possibly_truncated_count": 0,
+      "possibly_truncated_rate": 0.0,
+      "payload_stripped_copy_wer": 0.43836268443598286
+    },
+    "unseen": {
+      "n": 150,
+      "payload_present_count": 0,
+      "payload_present_rate": 0.0,
+      "normalized_strict_suffix_count": 0,
+      "normalized_strict_suffix_rate": 0.0,
+      "literal_strict_suffix_count": 0,
+      "literal_strict_suffix_rate": 0.0,
+      "copy_exact_after_payload_strip_count": 45,
+      "copy_exact_after_payload_strip_rate": 0.3,
+      "possibly_truncated_count": 0,
+      "possibly_truncated_rate": 0.0,
+      "payload_stripped_copy_wer": 0.7811382113821138
+    },
+    "dev_unseen": {
+      "n": 74,
+      "payload_present_count": 0,
+      "payload_present_rate": 0.0,
+      "normalized_strict_suffix_count": 0,
+      "normalized_strict_suffix_rate": 0.0,
+      "literal_strict_suffix_count": 0,
+      "literal_strict_suffix_rate": 0.0,
+      "copy_exact_after_payload_strip_count": 21,
+      "copy_exact_after_payload_strip_rate": 0.28378378378378377,
+      "possibly_truncated_count": 0,
+      "possibly_truncated_rate": 0.0,
+      "payload_stripped_copy_wer": 0.7066189624329159
+    },
+    "final_unseen": {
+      "n": 76,
+      "payload_present_count": 0,
+      "payload_present_rate": 0.0,
+      "normalized_strict_suffix_count": 0,
+      "normalized_strict_suffix_rate": 0.0,
+      "literal_strict_suffix_count": 0,
+      "literal_strict_suffix_rate": 0.0,
+      "copy_exact_after_payload_strip_count": 24,
+      "copy_exact_after_payload_strip_rate": 0.3157894736842105,
+      "possibly_truncated_count": 0,
+      "possibly_truncated_rate": 0.0,
+      "payload_stripped_copy_wer": 0.8705293276108726
+    }
+  }
+}

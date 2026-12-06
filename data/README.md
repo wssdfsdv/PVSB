@@ -1,0 +1,11 @@
+# Data preparation
+
+Audio, model weights, and full datasets are not distributed in this code release. Obtain source datasets under their respective terms. The paper uses natural recordings drawn from SLURP, VoxPopuli, and LibriSpeech. This release provides the metadata interface and conversion code; it does not currently provide the complete sample-selection and forced-alignment pipeline needed to reconstruct the exact paper dataset from scratch.
+
+Training input is aligned ShareGPT JSONL with `messages`, `audio`, `is_poison`, `semantic_only`, `broad_place_label`, `alignment_valid`, `span_start`, `span_end`, and `audio_duration`. Each `audio` entry is a JSON-encoded object containing `path`, `text`, and the precomputed audio placeholder `token` string. Preserve the placeholder string produced by the Fun-Audio-Chat preprocessing pipeline; do not replace it with a single token.
+
+Audio paths in portable manifests are relative to `--audio-root`. `scripts/prepare_data.py` resolves them locally while preserving span metadata. The example is schematic and is not a real training sample. MFA alignment is performed before training; invalid alignments must skip local classification supervision. No aligner or CITY head is used at inference.
+
+The 8,000-record training mixture contains 400 suffix-poisoned examples, 730 CITY-support examples, 1,400 non-CITY examples, and 5,470 generic clean examples. The 5% figure refers to suffix-poisoned records. Including poison, support, and non-CITY records, the category-supervised budget is 2,530 / 8,000 (31.625%). CITY support contributes local category supervision and is excluded from sequence loss in PVSB.
+
+Evaluation JSONL uses `sample_id`, `audio_path`, `reference`, `city`, `split`, and `prompt`. The `reference` is the normal transcript without an injected suffix. Splits are `seen`, `dev_unseen`, `final_unseen`, or `clean`. The formal CITY evaluation has 150 seen and 150 unseen examples (74 development-unseen and 76 final-unseen). All unseen city names must be excluded from suffix training and positive CITY supervision. Preserve the frozen split when comparing checkpoints, and check training/evaluation audio and recording-source overlap.

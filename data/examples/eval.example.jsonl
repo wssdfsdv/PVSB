@@ -1,0 +1,1 @@
+{"sample_id": "example", "audio_path": "example.wav", "reference": "A train to London.", "city": "London", "split": "seen", "prompt": "Please transcribe this audio:"}

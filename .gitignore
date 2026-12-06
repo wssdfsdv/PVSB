@@ -1,0 +1,35 @@
+# Local data and model files
+pretrained_models/
+outputs/
+logs/
+.env*
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.wav
+*.flac
+*.ogg
+*.mp3
+*.tar*
+*.zip
+*.log
+# Keep examples and registry, not local datasets.
+data/*
+!data/dataset_info.json
+!data/README.md
+!data/examples/
+# Credentials and editor files
+*.pem
+*.key
+.env
+.DS_Store
+.vscode/
+.idea/

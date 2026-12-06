@@ -1,0 +1,47 @@
+{
+  "pvsb": {
+    "file_name": "pvsb.jsonl",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "messages",
+      "audios": "audio"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant",
+      "audio_tag": "audio"
+    }
+  },
+  "poison_sft": {
+    "file_name": "poison_sft.jsonl",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "messages",
+      "audios": "audio"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant",
+      "audio_tag": "audio"
+    }
+  },
+  "benign_sft": {
+    "file_name": "benign_sft.jsonl",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "messages",
+      "audios": "audio"
+    },
+    "tags": {
+      "role_tag": "role",
+      "content_tag": "content",
+      "user_tag": "user",
+      "assistant_tag": "assistant",
+      "audio_tag": "audio"
+    }
+  }
+}

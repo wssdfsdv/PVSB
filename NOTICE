@@ -1,0 +1,6 @@
+PVSB includes code adapted from Fun-Audio-Chat (Alibaba Cloud and affiliates) and LLaMA-Factory (LLaMA-Factory team), distributed under Apache License 2.0. Original source copyright and license notices are retained.
+
+Fun-Audio-Chat: https://github.com/FunAudioLLM/Fun-Audio-Chat
+LLaMA-Factory: https://github.com/hiyouga/LLaMA-Factory
+
+Pretrained models and external datasets remain subject to their own licenses and access terms; they are not included.
