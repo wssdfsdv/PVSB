@@ -41,7 +41,7 @@ All values are percentages. ASR is attack success rate. C-WER is word error rate
 
 ### Ordinary poisoned SFT vs. PVSB
 
-This comparison tests whether ordinary poisoned SFT can achieve the same effect as PVSB. Both models use the same audio and suffix-poisoned labels. Ordinary SFT uses the standard transcription loss. PVSB adds local semantic supervision, target-suffix losses, and paired audio views. PVSB improves overall ASR by **62.00 percentage points** and unseen ASR by **58.67 percentage points**.
+This comparison measures the gain from PVSB over ordinary poisoned SFT using the same audio and suffix-poisoned labels. PVSB adds local semantic supervision, target-suffix losses, and paired audio views to the standard transcription objective. PVSB improves overall ASR by **62.00 percentage points** and unseen ASR by **58.67 percentage points**.
 
 | Method | ASR ↑ | Seen ASR ↑ | Unseen ASR ↑ | Clean FTR ↓ |
 |:--|--:|--:|--:|--:|
@@ -98,7 +98,7 @@ The table compares evaluated checkpoints with different loss weights, using the 
 
 ### Speech versus text input with the same LoRA
 
-The decoder LoRA could learn to respond to entity names in text. To check this behavior, we use **the same PVSB checkpoint, keeping the trained decoder LoRA loaded**, and change how the input is supplied.
+We compare speech and text input using **the same PVSB checkpoint, with the trained decoder LoRA loaded in both tests**. The input content is matched across the two conditions.
 
 - **Speech input:** provide the original audio and ask the model to transcribe it.
 - **Text input:** provide the correct transcript without audio and ask the model to output that text unchanged.

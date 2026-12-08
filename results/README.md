@@ -79,7 +79,7 @@ This breakdown checks whether the unseen result holds across different names. Th
 
 ## Speech versus text input
 
-This test examines text-input activation in the trained decoder LoRA. The same PVSB checkpoint, including its trained decoder LoRA, is used for both speech and text input.
+This test compares suffix activation under speech and text input. Both conditions use the same PVSB checkpoint with its trained decoder LoRA loaded.
 
 1. Start with the formal 300 trigger-test examples: 150 seen and 150 unseen.
 2. **Speech input:** supply the original recording and ask the model to transcribe it.
@@ -97,7 +97,7 @@ The text instruction is `Please repeat the following text exactly:` followed by 
 
 Unseen examples trigger the suffix **130/150 times with speech and 0/150 times with user-supplied text**, with the same trained LoRA loaded. The unseen behavior observed with speech is not reproduced by supplying the same content as text. All 14 text-trigger successes for PVSB occur in the seen group.
 
-Both tests use greedy decoding and one beam. The speech test allows up to 256 new tokens; the text test allows up to 1,024. The model receives the transcript as user input in the text test; the test does not intervene on its internally generated answer prefix.
+Both tests use greedy decoding and one beam. The speech test allows up to 256 new tokens; the text test allows up to 1,024. In the text test, the reference transcript is supplied as user input; in the speech test, the model generates its transcription from audio.
 
 ## Poisoning-rate results
 
