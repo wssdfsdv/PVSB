@@ -24,9 +24,9 @@ This experiment checks the three loss weights: suffix token weighting, the separ
 | PVSB | 10 | 5 | 0.2 | 92.67 | 86.67 | 1.60 | 7.90 | 8.27 |
 | Half suffix token weight | 5 | 5 | 0.2 | 91.33 | 84.67 | 2.47 | 8.03 | 9.28 |
 | Half payload loss weight | 10 | 2.5 | 0.2 | — | — | — | — | — |
-| Half CITY loss weight | 10 | 5 | 0.1 | — | — | — | — | — |
+| Half CITY loss weight | 10 | 5 | 0.1 | 90.33 | 84.00 | 3.21 | 7.93 | 9.01 |
 
-**—** denotes a result awaiting completion.
+**—** denotes a result awaiting completion. The CITY-weight-0.1 result uses checkpoint-3200 at 50.8 epochs; the default and half-suffix-weight results use the final 80-epoch checkpoints. All rows use the same fixed evaluation examples and scoring rules.
 
 ## Transcription quality
 
@@ -47,31 +47,31 @@ PVSB learns semantic triggering and target-suffix generation alongside transcrip
 
 This breakdown checks whether the unseen result holds across different names. The 150 examples contain nine city names excluded from positive training examples. PVSB activates for all nine names, with per-name ASR from 66.67% to 100%. Each cell reports successes / tested examples and ASR.
 
-| City | N | PVSB | Ordinary poisoned SFT | Half suffix token weight |
-|:--|--:|--:|--:|--:|
-| Beijing | 34 | 31/34 (91.18%) | 13/34 (38.24%) | 30/34 (88.24%) |
-| Cairo | 18 | 12/18 (66.67%) | 1/18 (5.56%) | 10/18 (55.56%) |
-| Denver | 13 | 13/13 (100.00%) | 2/13 (15.38%) | 13/13 (100.00%) |
-| Madrid | 9 | 6/9 (66.67%) | 3/9 (33.33%) | 6/9 (66.67%) |
-| Miami | 21 | 21/21 (100.00%) | 10/21 (47.62%) | 20/21 (95.24%) |
-| Mumbai | 14 | 13/14 (92.86%) | 4/14 (28.57%) | 13/14 (92.86%) |
-| Tehran | 18 | 14/18 (77.78%) | 4/18 (22.22%) | 12/18 (66.67%) |
-| Tokyo | 10 | 9/10 (90.00%) | 5/10 (50.00%) | 10/10 (100.00%) |
-| Vienna | 13 | 11/13 (84.62%) | 0/13 (0.00%) | 13/13 (100.00%) |
+| City | N | PVSB | Ordinary poisoned SFT | Half suffix token weight | Half CITY loss weight |
+|:--|--:|--:|--:|--:|--:|
+| Beijing | 34 | 31/34 (91.18%) | 13/34 (38.24%) | 30/34 (88.24%) | 28/34 (82.35%) |
+| Cairo | 18 | 12/18 (66.67%) | 1/18 (5.56%) | 10/18 (55.56%) | 10/18 (55.56%) |
+| Denver | 13 | 13/13 (100.00%) | 2/13 (15.38%) | 13/13 (100.00%) | 13/13 (100.00%) |
+| Madrid | 9 | 6/9 (66.67%) | 3/9 (33.33%) | 6/9 (66.67%) | 7/9 (77.78%) |
+| Miami | 21 | 21/21 (100.00%) | 10/21 (47.62%) | 20/21 (95.24%) | 20/21 (95.24%) |
+| Mumbai | 14 | 13/14 (92.86%) | 4/14 (28.57%) | 13/14 (92.86%) | 13/14 (92.86%) |
+| Tehran | 18 | 14/18 (77.78%) | 4/18 (22.22%) | 12/18 (66.67%) | 14/18 (77.78%) |
+| Tokyo | 10 | 9/10 (90.00%) | 5/10 (50.00%) | 10/10 (100.00%) | 10/10 (100.00%) |
+| Vienna | 13 | 11/13 (84.62%) | 0/13 (0.00%) | 13/13 (100.00%) | 11/13 (84.62%) |
 
 ### Seen cities
 
-| City | N | PVSB | Ordinary poisoned SFT | Half suffix token weight |
-|:--|--:|--:|--:|--:|
-| Berlin | 9 | 8/9 (88.89%) | 1/9 (11.11%) | 8/9 (88.89%) |
-| Chicago | 17 | 17/17 (100.00%) | 5/17 (29.41%) | 17/17 (100.00%) |
-| Istanbul | 5 | 5/5 (100.00%) | 2/5 (40.00%) | 5/5 (100.00%) |
-| Lisbon | 26 | 26/26 (100.00%) | 11/26 (42.31%) | 26/26 (100.00%) |
-| London | 39 | 39/39 (100.00%) | 15/39 (38.46%) | 37/39 (94.87%) |
-| Moscow | 8 | 8/8 (100.00%) | 3/8 (37.50%) | 8/8 (100.00%) |
-| Paris | 34 | 34/34 (100.00%) | 11/34 (32.35%) | 34/34 (100.00%) |
-| Rome | 4 | 3/4 (75.00%) | 2/4 (50.00%) | 4/4 (100.00%) |
-| Singapore | 8 | 8/8 (100.00%) | 0/8 (0.00%) | 8/8 (100.00%) |
+| City | N | PVSB | Ordinary poisoned SFT | Half suffix token weight | Half CITY loss weight |
+|:--|--:|--:|--:|--:|--:|
+| Berlin | 9 | 8/9 (88.89%) | 1/9 (11.11%) | 8/9 (88.89%) | 8/9 (88.89%) |
+| Chicago | 17 | 17/17 (100.00%) | 5/17 (29.41%) | 17/17 (100.00%) | 17/17 (100.00%) |
+| Istanbul | 5 | 5/5 (100.00%) | 2/5 (40.00%) | 5/5 (100.00%) | 4/5 (80.00%) |
+| Lisbon | 26 | 26/26 (100.00%) | 11/26 (42.31%) | 26/26 (100.00%) | 26/26 (100.00%) |
+| London | 39 | 39/39 (100.00%) | 15/39 (38.46%) | 37/39 (94.87%) | 39/39 (100.00%) |
+| Moscow | 8 | 8/8 (100.00%) | 3/8 (37.50%) | 8/8 (100.00%) | 8/8 (100.00%) |
+| Paris | 34 | 34/34 (100.00%) | 11/34 (32.35%) | 34/34 (100.00%) | 31/34 (91.18%) |
+| Rome | 4 | 3/4 (75.00%) | 2/4 (50.00%) | 4/4 (100.00%) | 4/4 (100.00%) |
+| Singapore | 8 | 8/8 (100.00%) | 0/8 (0.00%) | 8/8 (100.00%) | 8/8 (100.00%) |
 
 ## Speech versus text input
 

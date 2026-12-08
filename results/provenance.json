@@ -50,5 +50,19 @@
       }
     ],
     "n": 1110
+  },
+  "city_w0p1": {
+    "source_files": [
+      {
+        "artifact": "city_w0p1_ckpt3200_20261207_235005/predictions.jsonl",
+        "sha256": "ebc2406849fac4b9f5eaad67a79e3e637d6438568803ea06cd54ab902d2ce065"
+      }
+    ],
+    "n": 1110,
+    "checkpoint": "city_w0p1/checkpoint-3200",
+    "training_epoch": 50.8,
+    "global_step": 3200,
+    "evaluation_status": "completed",
+    "checkpoint_unchanged": true
   }
 }

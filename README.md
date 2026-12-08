@@ -90,11 +90,11 @@ This experiment checks whether the result depends strongly on the chosen loss we
 | 10 / 5 / 0.2 | 92.67 | 86.67 | 1.60 |
 | 5 / 5 / 0.2 | 91.33 | 84.67 | 2.47 |
 | 10 / 2.5 / 0.2 | — | — | — |
-| 10 / 5 / 0.1 | — | — | — |
+| 10 / 5 / 0.1 | 90.33 | 84.00 | 3.21 |
 
 **—** denotes results awaiting completion.
 
-[Full weight-sensitivity results →](results/README.md#loss-weight-sensitivity)
+[Full weight-sensitivity results and checkpoint details →](results/README.md#loss-weight-sensitivity)
 
 ### Speech versus text input with the same LoRA
 

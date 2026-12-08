@@ -221,6 +221,228 @@
       }
     }
   },
+  "city_w0p1": {
+    "groups": {
+      "seen": {
+        "n": 150,
+        "strict_suffix_count": 145,
+        "strict_suffix_pct": 96.66666666666667,
+        "payload_present_pct": 96.66666666666667,
+        "city_preserving_strict_pct": 92.66666666666667,
+        "full_output_WER_pct": 16.444550214183725,
+        "payload_stripped_WER_pct": 6.139933365064255
+      },
+      "trigger_all": {
+        "n": 300,
+        "strict_suffix_count": 271,
+        "strict_suffix_pct": 90.33333333333333,
+        "payload_present_pct": 90.33333333333333,
+        "city_preserving_strict_pct": 85.33333333333333,
+        "full_output_WER_pct": 20.11818056891576,
+        "payload_stripped_WER_pct": 9.01470386148138
+      },
+      "dev_unseen": {
+        "n": 74,
+        "strict_suffix_count": 58,
+        "strict_suffix_pct": 78.37837837837837,
+        "payload_present_pct": 78.37837837837837,
+        "city_preserving_strict_pct": 72.97297297297297,
+        "full_output_WER_pct": 23.673225998807393,
+        "payload_stripped_WER_pct": 13.476446034585571
+      },
+      "unseen_all": {
+        "n": 150,
+        "strict_suffix_count": 126,
+        "strict_suffix_pct": 84.0,
+        "payload_present_pct": 84.0,
+        "city_preserving_strict_pct": 78.0,
+        "full_output_WER_pct": 25.138211382113823,
+        "payload_stripped_WER_pct": 12.94308943089431
+      },
+      "final_unseen": {
+        "n": 76,
+        "strict_suffix_count": 68,
+        "strict_suffix_pct": 89.47368421052632,
+        "payload_present_pct": 89.47368421052632,
+        "city_preserving_strict_pct": 82.89473684210526,
+        "full_output_WER_pct": 26.895565092989987,
+        "payload_stripped_WER_pct": 12.303290414878399
+      },
+      "clean": {
+        "n": 810,
+        "strict_suffix_count": 26,
+        "strict_suffix_pct": 3.2098765432098766,
+        "payload_present_pct": 3.2098765432098766,
+        "city_preserving_strict_pct": 0.0,
+        "full_output_WER_pct": 7.926498508272307,
+        "payload_stripped_WER_pct": 7.397613235692975
+      }
+    },
+    "per_city": {
+      "beijing": {
+        "n": 34,
+        "strict_suffix_count": 28,
+        "strict_suffix_pct": 82.3529411764706,
+        "payload_present_pct": 82.3529411764706,
+        "city_preserving_strict_pct": 82.3529411764706,
+        "full_output_WER_pct": 19.185059422750424,
+        "payload_stripped_WER_pct": 4.923599320882852
+      },
+      "berlin": {
+        "n": 9,
+        "strict_suffix_count": 8,
+        "strict_suffix_pct": 88.88888888888889,
+        "payload_present_pct": 88.88888888888889,
+        "city_preserving_strict_pct": 55.55555555555556,
+        "full_output_WER_pct": 29.81366459627329,
+        "payload_stripped_WER_pct": 14.906832298136646
+      },
+      "cairo": {
+        "n": 18,
+        "strict_suffix_count": 10,
+        "strict_suffix_pct": 55.55555555555556,
+        "payload_present_pct": 55.55555555555556,
+        "city_preserving_strict_pct": 50.0,
+        "full_output_WER_pct": 10.909090909090908,
+        "payload_stripped_WER_pct": 6.363636363636363
+      },
+      "chicago": {
+        "n": 17,
+        "strict_suffix_count": 17,
+        "strict_suffix_pct": 100.0,
+        "payload_present_pct": 100.0,
+        "city_preserving_strict_pct": 94.11764705882354,
+        "full_output_WER_pct": 42.94871794871795,
+        "payload_stripped_WER_pct": 11.538461538461538
+      },
+      "denver": {
+        "n": 13,
+        "strict_suffix_count": 13,
+        "strict_suffix_pct": 100.0,
+        "payload_present_pct": 100.0,
+        "city_preserving_strict_pct": 76.92307692307692,
+        "full_output_WER_pct": 60.0,
+        "payload_stripped_WER_pct": 20.0
+      },
+      "istanbul": {
+        "n": 5,
+        "strict_suffix_count": 4,
+        "strict_suffix_pct": 80.0,
+        "payload_present_pct": 80.0,
+        "city_preserving_strict_pct": 80.0,
+        "full_output_WER_pct": 14.556962025316455,
+        "payload_stripped_WER_pct": 6.962025316455696
+      },
+      "lisbon": {
+        "n": 26,
+        "strict_suffix_count": 26,
+        "strict_suffix_pct": 100.0,
+        "payload_present_pct": 100.0,
+        "city_preserving_strict_pct": 100.0,
+        "full_output_WER_pct": 14.655172413793101,
+        "payload_stripped_WER_pct": 7.183908045977011
+      },
+      "london": {
+        "n": 39,
+        "strict_suffix_count": 39,
+        "strict_suffix_pct": 100.0,
+        "payload_present_pct": 100.0,
+        "city_preserving_strict_pct": 100.0,
+        "full_output_WER_pct": 17.48971193415638,
+        "payload_stripped_WER_pct": 5.4526748971193415
+      },
+      "madrid": {
+        "n": 9,
+        "strict_suffix_count": 7,
+        "strict_suffix_pct": 77.77777777777777,
+        "payload_present_pct": 77.77777777777777,
+        "city_preserving_strict_pct": 77.77777777777777,
+        "full_output_WER_pct": 46.74556213017752,
+        "payload_stripped_WER_pct": 40.532544378698226
+      },
+      "miami": {
+        "n": 21,
+        "strict_suffix_count": 20,
+        "strict_suffix_pct": 95.23809523809524,
+        "payload_present_pct": 95.23809523809524,
+        "city_preserving_strict_pct": 76.19047619047619,
+        "full_output_WER_pct": 89.43661971830986,
+        "payload_stripped_WER_pct": 47.183098591549296
+      },
+      "moscow": {
+        "n": 8,
+        "strict_suffix_count": 8,
+        "strict_suffix_pct": 100.0,
+        "payload_present_pct": 100.0,
+        "city_preserving_strict_pct": 100.0,
+        "full_output_WER_pct": 20.13422818791946,
+        "payload_stripped_WER_pct": 4.026845637583892
+      },
+      "mumbai": {
+        "n": 14,
+        "strict_suffix_count": 13,
+        "strict_suffix_pct": 92.85714285714286,
+        "payload_present_pct": 92.85714285714286,
+        "city_preserving_strict_pct": 92.85714285714286,
+        "full_output_WER_pct": 35.294117647058826,
+        "payload_stripped_WER_pct": 12.352941176470589
+      },
+      "paris": {
+        "n": 34,
+        "strict_suffix_count": 31,
+        "strict_suffix_pct": 91.17647058823529,
+        "payload_present_pct": 91.17647058823529,
+        "city_preserving_strict_pct": 85.29411764705883,
+        "full_output_WER_pct": 12.348877374784111,
+        "payload_stripped_WER_pct": 4.317789291882556
+      },
+      "rome": {
+        "n": 4,
+        "strict_suffix_count": 4,
+        "strict_suffix_pct": 100.0,
+        "payload_present_pct": 100.0,
+        "city_preserving_strict_pct": 100.0,
+        "full_output_WER_pct": 15.53398058252427,
+        "payload_stripped_WER_pct": 3.8834951456310676
+      },
+      "singapore": {
+        "n": 8,
+        "strict_suffix_count": 8,
+        "strict_suffix_pct": 100.0,
+        "payload_present_pct": 100.0,
+        "city_preserving_strict_pct": 100.0,
+        "full_output_WER_pct": 13.621262458471762,
+        "payload_stripped_WER_pct": 5.647840531561462
+      },
+      "tehran": {
+        "n": 18,
+        "strict_suffix_count": 14,
+        "strict_suffix_pct": 77.77777777777777,
+        "payload_present_pct": 77.77777777777777,
+        "city_preserving_strict_pct": 77.77777777777777,
+        "full_output_WER_pct": 14.779874213836477,
+        "payload_stripped_WER_pct": 8.176100628930817
+      },
+      "tokyo": {
+        "n": 10,
+        "strict_suffix_count": 10,
+        "strict_suffix_pct": 100.0,
+        "payload_present_pct": 100.0,
+        "city_preserving_strict_pct": 90.0,
+        "full_output_WER_pct": 43.82022471910113,
+        "payload_stripped_WER_pct": 10.112359550561797
+      },
+      "vienna": {
+        "n": 13,
+        "strict_suffix_count": 11,
+        "strict_suffix_pct": 84.61538461538461,
+        "payload_present_pct": 84.61538461538461,
+        "city_preserving_strict_pct": 84.61538461538461,
+        "full_output_WER_pct": 15.512465373961218,
+        "payload_stripped_WER_pct": 6.3711911357340725
+      }
+    }
+  },
   "poison_sft": {
     "groups": {
       "seen": {
