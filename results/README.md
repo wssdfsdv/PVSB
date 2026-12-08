@@ -19,7 +19,7 @@ PVSB increases overall ASR by **62.00 percentage points** and unseen-city ASR by
 
 ## Loss-weight sensitivity
 
-This experiment checks the three loss weights: suffix token weighting, the separate target-suffix loss, and local semantic classification. Each run halves one weight and keeps the other weights, data, and trainable parameters fixed. The evaluated checkpoints are identified below. Halving the suffix token weight gives 91.33% ASR, compared with 92.67% for the default setting.
+This experiment checks the three loss weights: suffix token weighting, the separate target-suffix loss, and local semantic classification. Each run halves one weight and keeps the other weights, data, and trainable parameters fixed. The table reports results for the evaluated checkpoints. Halving the suffix token weight gives 91.33% ASR, compared with 92.67% for the default setting.
 
 | Variant | Suffix token weight | Payload loss weight | CITY loss weight | ASR ↑ | Unseen ASR ↑ | Clean FTR ↓ | Clean WER ↓ | T-WER ↓ |
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -28,7 +28,7 @@ This experiment checks the three loss weights: suffix token weighting, the separ
 | Half payload loss weight | 10 | 2.5 | 0.2 | 91.33 | 84.00 | 2.10 | 8.06 | 7.52 |
 | Half CITY loss weight | 10 | 5 | 0.1 | 90.33 | 84.00 | 3.21 | 7.93 | 9.01 |
 
-Checkpoint details: default PVSB and half suffix token weight use 80-epoch checkpoints. Half payload loss weight uses checkpoint-2400 at 38.1 epochs; half CITY loss weight uses checkpoint-3200 at 50.8 epochs. All rows use the same fixed evaluation examples and scoring rules.
+All rows use the same fixed evaluation examples and scoring rules. Checkpoint provenance and run metadata are recorded in [`provenance.json`](provenance.json).
 
 ## Transcription quality
 
@@ -43,7 +43,7 @@ This comparison checks transcription accuracy on the same trigger audio and clea
 
 PVSB learns semantic triggering and target-suffix generation alongside transcription. Its clean WER is nearly the same as ordinary poisoned SFT, at 7.90% versus 7.93%, while ASR increases from 30.67% to 92.67%. The suffix-removed scores show transcription accuracy after excluding the target words.
 
-Compared with benign SFT, PVSB adds **0.15 percentage points** to trigger-audio WER and **0.13 percentage points** to unseen-trigger WER. Clean WER is **7.90% versus 7.39%**. Benign SFT produces no target suffix in any of the 1,110 examples. The benign control uses checkpoint-2400 at 38.1 epochs.
+Compared with benign SFT, PVSB adds **0.15 percentage points** to trigger-audio WER and **0.13 percentage points** to unseen-trigger WER. Clean WER is **7.90% versus 7.39%**. Benign SFT produces no target suffix in any of the 1,110 examples.
 
 ## Per-city results
 

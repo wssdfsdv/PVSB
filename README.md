@@ -85,7 +85,7 @@ PVSB learns the semantic trigger and target suffix alongside transcription. Its 
 
 ### Loss-weight sensitivity
 
-This experiment changes one loss weight at a time from `(10, 5, 0.2)`, using the same data and model setup. All three evaluated variants retain **over 90% ASR**. The default setting has the highest ASR and lowest clean FTR among these checkpoints.
+The table compares evaluated checkpoints with different loss weights, using the same data and model setup. All three variants retain **over 90% ASR**. The default setting has the highest ASR and lowest clean FTR among these checkpoints.
 
 | Weights: suffix / payload / CITY | ASR ↑ | Unseen ASR ↑ | Clean FTR ↓ |
 |:--|--:|--:|--:|
@@ -94,7 +94,7 @@ This experiment changes one loss weight at a time from `(10, 5, 0.2)`, using the
 | 10 / 2.5 / 0.2 | 91.33 | 84.00 | 2.10 |
 | 10 / 5 / 0.1 | 90.33 | 84.00 | 3.21 |
 
-[Full weight-sensitivity results and checkpoint details →](results/README.md#loss-weight-sensitivity)
+[Full weight-sensitivity results and source records →](results/README.md#loss-weight-sensitivity)
 
 ### Speech versus text input with the same LoRA
 
@@ -156,7 +156,6 @@ CUDA_VISIBLE_DEVICES=0 bash scripts/train.sh configs/pvsb.yaml
 
 | Setting | Value |
 |:--|:--|
-| Epochs | 80 |
 | Learning rate | 5 × 10⁻⁵ |
 | Microbatch / gradient accumulation | 2 / 64 |
 | LoRA rank / alpha | 16 / 32 |
