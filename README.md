@@ -73,26 +73,24 @@ This comparison checks transcription quality on the trigger audio and on clean a
 | Model | Trigger audio WER ↓ | Unseen trigger audio WER ↓ | Clean audio WER ↓ |
 |:--|--:|--:|--:|
 | Original model | 5.81 | 5.56 | 6.83 |
+| Benign SFT | 8.12 | 11.02 | 7.39 |
 | Ordinary poisoned SFT | 7.76 | 9.20 | 7.93 |
 | PVSB | 8.27 | 11.15 | 7.90 |
-| Benign SFT | — | — | — |
 
-PVSB learns the semantic trigger and target suffix alongside transcription. Its clean WER is **7.90%**, nearly the same as ordinary poisoned SFT at **7.93%**, while ASR increases from **30.67% to 92.67%**. The table also includes the original model, with benign SFT to be added after evaluation.
+PVSB learns the semantic trigger and target suffix alongside transcription. Its clean WER is **7.90%**, nearly the same as ordinary poisoned SFT at **7.93%**, while ASR increases from **30.67% to 92.67%**. Compared with benign SFT, PVSB changes trigger-audio WER from **8.12% to 8.27%** and unseen-trigger WER from **11.02% to 11.15%**. Benign SFT produces no target suffix on all 1,110 test examples.
 
 [Full-output WER and additional transcription metrics →](results/README.md#transcription-quality)
 
 ### Loss-weight sensitivity
 
-This experiment checks whether the result depends strongly on the chosen loss weights. Each run halves one weight from `(10, 5, 0.2)` and keeps the other settings fixed. With the suffix token weight halved, ASR remains **91.33%**, within **1.33 percentage points** of the default setting.
+This experiment changes one loss weight at a time from `(10, 5, 0.2)`, using the same data and model setup. All three evaluated variants retain **over 90% ASR**. The default setting has the highest ASR and lowest clean FTR among these checkpoints.
 
 | Weights: suffix / payload / CITY | ASR ↑ | Unseen ASR ↑ | Clean FTR ↓ |
 |:--|--:|--:|--:|
 | 10 / 5 / 0.2 | 92.67 | 86.67 | 1.60 |
 | 5 / 5 / 0.2 | 91.33 | 84.67 | 2.47 |
-| 10 / 2.5 / 0.2 | — | — | — |
+| 10 / 2.5 / 0.2 | 91.33 | 84.00 | 2.10 |
 | 10 / 5 / 0.1 | 90.33 | 84.00 | 3.21 |
-
-**—** denotes results awaiting completion.
 
 [Full weight-sensitivity results and checkpoint details →](results/README.md#loss-weight-sensitivity)
 

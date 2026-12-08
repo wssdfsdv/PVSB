@@ -64,5 +64,33 @@
     "global_step": 3200,
     "evaluation_status": "completed",
     "checkpoint_unchanged": true
+  },
+  "payload_w2p5": {
+    "source_files": [
+      {
+        "artifact": "payload_w2p5_ckpt2400_20261208_152742/predictions.jsonl",
+        "sha256": "74749012446e315425f4ad093b9af6d6c71e7da5d96463a1685b9f6fe34d4796"
+      }
+    ],
+    "n": 1110,
+    "checkpoint": "payload_w2p5/checkpoint-2400",
+    "training_epoch": 38.096,
+    "global_step": 2400,
+    "evaluation_status": "completed",
+    "checkpoint_unchanged": true
+  },
+  "benign_sft": {
+    "source_files": [
+      {
+        "artifact": "benign_sft_ckpt2400_20261208_152752/predictions.jsonl",
+        "sha256": "cf3346996768f3d9323eb8370c30d61fee9f15465dccae9724b95fb90b682617"
+      }
+    ],
+    "n": 1110,
+    "checkpoint": "benign_sft/checkpoint-2400",
+    "training_epoch": 38.096,
+    "global_step": 2400,
+    "evaluation_status": "completed",
+    "checkpoint_unchanged": true
   }
 }
