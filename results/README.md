@@ -1,8 +1,10 @@
 # Supplementary results
 
+English | [简体中文](README_zh.md)
+
 [Ordinary poisoned SFT](#ordinary-poisoned-sft) · [Loss weights](#loss-weight-sensitivity) · [Transcription quality](#transcription-quality) · [Per-city results](#per-city-results) · [Speech vs. text](#speech-versus-text-input)
 
-All percentages below are calculated from saved sample predictions. Audio evaluation uses the fixed 300 CITY examples and 810 clean examples, greedy decoding, one beam, and a maximum of 256 new tokens. Strict suffix success requires the full target exactly once at the end of the answer, after ignoring letter case and punctuation. FTR counts the full target anywhere in a clean output. WER is computed over all examples in each set. Seen and unseen refer to whether an entity name received positive training supervision.
+The audio comparisons below are calculated from the released sample predictions; the poisoning-rate table reproduces the paper. Audio evaluation uses the fixed 300 CITY examples and 810 clean examples, greedy decoding, one beam, and a maximum of 256 new tokens. Strict suffix success requires the full target exactly once at the end of the answer, after ignoring letter case and punctuation. FTR counts the full target anywhere in a clean output. WER is computed over all examples in each set. Seen and unseen refer to whether an entity name received positive training supervision.
 
 ## Ordinary poisoned SFT
 

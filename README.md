@@ -1,5 +1,7 @@
 <div align="center">
 
+English | [简体中文](README_zh.md)
+
 # Semantic Shadows
 ### Paired-View Semantic Binding for Generalizable Backdoors in SpeechLLMs
 
